@@ -1,6 +1,6 @@
 # Farna Booking — C# / .NET 9 Backend
 
-Система онлайн-записи для медицинской клиники, переписанная с Node.js (Express + Prisma) на ASP.NET Core 9 с применением Clean Architecture и принципов SOLID.
+Система онлайн-записи для медицинской клиники на .NET 9 с применением Clean Architecture и принципов SOLID.
 
 ---
 
