@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #f7faf9;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-card bg-primary px-4 py-2.5
+      font-medium text-white transition-colors hover:bg-primary-dark
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-card border border-border
+      bg-white px-4 py-2.5 font-medium text-ink transition-colors hover:bg-primary-light;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-card bg-error px-4 py-2.5
+      font-medium text-white transition-colors hover:bg-red-700
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .card { @apply rounded-card border border-border bg-white p-5; }
+  .input {
+    @apply w-full rounded-card border border-border bg-white px-3.5 py-2.5 text-ink
+      outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .input-error {
+    @apply border-error focus:border-error focus:ring-error/20;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .field-error { @apply mt-1 text-xs text-error; }
+  .skeleton { @apply animate-pulse rounded-card bg-gray-100; }
+  .animate-in {
+    animation: dropdown-in 0.15s ease-out;
+  }
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+/* Thin teal scrollbar for booking list panels */
+.scroll-list {
+  scrollbar-width: thin;
+  scrollbar-color: #00A596 transparent;
+}
+.scroll-list::-webkit-scrollbar { width: 4px; }
+.scroll-list::-webkit-scrollbar-track { background: transparent; }
+.scroll-list::-webkit-scrollbar-thumb { background-color: #00A596; border-radius: 4px; }
+
+@keyframes success-pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-success-pop { animation: success-pop 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards; }

@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: farna-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: farna_booking
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - farna-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: farna-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Database: "Host=postgres;Port=5432;Database=farna_booking;Username=postgres;Password=postgres"
+      Jwt__AccessSecret: "${JWT_ACCESS_SECRET:-dev_access_secret_min_32_characters_long_change_in_production_now}"
+      Jwt__RefreshSecret: "${JWT_REFRESH_SECRET:-dev_refresh_secret_min_32_characters_long_change_in_production}"
+      Sms__Mode: "${SMS_MODE:-mock}"
+      Sms__OsonLogin: "${OSON_LOGIN:-}"
+      Sms__OsonHash: "${OSON_HASH:-}"
+      Admin__Login: "${ADMIN_LOGIN:-admin}"
+      Admin__Password: "${ADMIN_PASSWORD:-admin123}"
+      ASPNETCORE_ENVIRONMENT: "Development"
+    ports:
+      - "4000:8080"
+    volumes:
+      - farna-uploads:/app/uploads
+
+volumes:
+  farna-postgres-data:
+  farna-uploads:
